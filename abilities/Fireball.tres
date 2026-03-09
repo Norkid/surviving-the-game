@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Fireball" format=3 uid="uid://b3tbmqe5ywunl"]
+
+[ext_resource type="PackedScene" uid="uid://guefrk276alt" path="res://scenes/projectile.tscn" id="1_88uyl"]
+[ext_resource type="Script" uid="uid://c0c70ghugcsty" path="res://abilities/Fireball.cs" id="2_fm5qr"]
+
+[resource]
+script = ExtResource("2_fm5qr")
+_abilityID = "Fireball"
+_manaCost = 100
+_requiresTarget = true
+_cooldown = 10.0
+ProjectileScene = ExtResource("1_88uyl")
+metadata/_custom_type_script = "uid://c0c70ghugcsty"

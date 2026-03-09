@@ -1,0 +1,85 @@
+[gd_scene format=3 uid="uid://cfwbuj46paxkr"]
+
+[ext_resource type="Script" uid="uid://bm0oa8gusq0hm" path="res://scenes/PcHud.cs" id="1_vpf5k"]
+[ext_resource type="Texture2D" uid="uid://cq5jl4spomxke" path="res://art/PC/HUD/empty_bar.png" id="1_wucof"]
+[ext_resource type="Texture2D" uid="uid://yemqqm47pl38" path="res://art/PC/HUD/health_bar.png" id="2_h0wyo"]
+[ext_resource type="Texture2D" uid="uid://b5c88o14ohej5" path="res://art/PC/HUD/mana_bar.png" id="3_cmjya"]
+[ext_resource type="Texture2D" uid="uid://cui0vcdasqbiu" path="res://art/PC/HUD/Abilities/Disabled.png" id="4_s23y8"]
+
+[node name="PC HUD" type="CanvasLayer" unique_id=991259431]
+script = ExtResource("1_vpf5k")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=118474096]
+offset_right = 128.0
+offset_bottom = 64.0
+color = Color(1, 1, 1, 0.24313726)
+
+[node name="Ability 1" type="TextureButton" parent="." unique_id=1278212652]
+texture_filter = 1
+offset_right = 32.0
+offset_bottom = 32.0
+disabled = true
+toggle_mode = true
+texture_disabled = ExtResource("4_s23y8")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Ability 2" type="TextureButton" parent="." unique_id=442321883]
+texture_filter = 1
+offset_left = 32.0
+offset_right = 64.0
+offset_bottom = 32.0
+size_flags_horizontal = 0
+size_flags_vertical = 8
+disabled = true
+texture_disabled = ExtResource("4_s23y8")
+stretch_mode = 0
+
+[node name="Ability 3" type="TextureButton" parent="." unique_id=439492477]
+texture_filter = 1
+offset_left = 64.0
+offset_right = 96.0
+offset_bottom = 32.0
+size_flags_horizontal = 0
+size_flags_vertical = 8
+disabled = true
+texture_disabled = ExtResource("4_s23y8")
+stretch_mode = 0
+
+[node name="Ability 4" type="TextureButton" parent="." unique_id=725603289]
+texture_filter = 1
+offset_left = 96.0
+offset_right = 128.0
+offset_bottom = 32.0
+size_flags_horizontal = 0
+size_flags_vertical = 8
+disabled = true
+texture_disabled = ExtResource("4_s23y8")
+stretch_mode = 0
+
+[node name="Health" type="TextureProgressBar" parent="." unique_id=613654910]
+texture_filter = 1
+offset_top = 32.0
+offset_right = 128.0
+offset_bottom = 48.0
+size_flags_horizontal = 0
+size_flags_vertical = 8
+value = 75.0
+texture_under = ExtResource("1_wucof")
+texture_progress = ExtResource("2_h0wyo")
+
+[node name="Mana" type="TextureProgressBar" parent="." unique_id=212185889]
+texture_filter = 1
+offset_top = 48.0
+offset_right = 128.0
+offset_bottom = 64.0
+size_flags_horizontal = 0
+size_flags_vertical = 8
+value = 75.0
+texture_under = ExtResource("1_wucof")
+texture_progress = ExtResource("3_cmjya")
+
+[connection signal="pressed" from="Ability 1" to="." method="OnAbilityPressed" binds= [0]]
+[connection signal="pressed" from="Ability 2" to="." method="OnAbilityPressed" binds= [1]]
+[connection signal="pressed" from="Ability 3" to="." method="OnAbilityPressed" binds= [2]]
+[connection signal="pressed" from="Ability 4" to="." method="OnAbilityPressed" binds= [3]]

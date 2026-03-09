@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://cbsoln42e4vcq"]
+
+[ext_resource type="Texture2D" path="res://art/player_standing.png" id="1_5rl7t"]
+[ext_resource type="Script" uid="uid://ceishpaq6ddrm" path="res://scenes/Pc.cs" id="1_qd3p6"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_5rl7t"]
+radius = 6.75
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qd3p6"]
+size = Vector2(11, 26)
+
+[node name="PC" type="CharacterBody2D" unique_id=1249474779]
+scale = Vector2(2, 2)
+collision_layer = 2
+collision_mask = 7
+motion_mode = 1
+wall_min_slide_angle = 0.08726646
+script = ExtResource("1_qd3p6")
+SpriteFolderPath = "res://art/PC/CharacterModels/"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1677500932]
+texture_filter = 1
+position = Vector2(0, -10)
+texture = ExtResource("1_5rl7t")
+
+[node name="GroundArea" type="CollisionShape2D" parent="." unique_id=931829394]
+visible = false
+shape = SubResource("CircleShape2D_5rl7t")
+
+[node name="Hitbox" type="Area2D" parent="." unique_id=1302675824]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=1784198751]
+visible = false
+position = Vector2(0.5, -13)
+shape = SubResource("RectangleShape2D_qd3p6")
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=452789768]
+
+[node name="PathOverlay" type="Line2D" parent="." unique_id=407545498]
+points = PackedVector2Array(9.5, -34)
+width = 1.0
+
+[node name="SelectionArea" type="Area2D" parent="." unique_id=77689253]
+monitoring = false
+monitorable = false
+
+[node name="SelectionShape" type="CollisionPolygon2D" parent="SelectionArea" unique_id=807282669]
+visible = false
+position = Vector2(0.026785776, -0.057662964)
+scale = Vector2(1.0267857, 1.0040323)
+polygon = PackedVector2Array(-8, -26, 6, -26, 6, 5, -8, 5)

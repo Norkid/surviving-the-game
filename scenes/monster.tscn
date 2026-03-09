@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://cr7oqeu4cgkof"]
+
+[ext_resource type="Texture2D" uid="uid://ct4i5r80vnfcf" path="res://art/Entities/Wolf/wolf_down_standing_1.png" id="1_1cbnp"]
+[ext_resource type="Script" uid="uid://cs640ft7ndbt2" path="res://scenes/Monster.cs" id="1_c47ug"]
+[ext_resource type="Texture2D" uid="uid://t2jxnwk5vuxs" path="res://art/Entities/Wolf/wolf_down_standing_2.png" id="2_c47ug"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1cbnp"]
+radius = 6.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_c47ug"]
+size = Vector2(12, 17.5)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_jlss8"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_1cbnp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_c47ug")
+}],
+"loop": true,
+"name": &"down_standing",
+"speed": 2.0
+}]
+
+[node name="Monster" type="RigidBody2D" unique_id=453638255]
+gravity_scale = 0.0
+script = ExtResource("1_c47ug")
+
+[node name="GroundArea" type="CollisionShape2D" parent="." unique_id=897572989]
+shape = SubResource("CircleShape2D_1cbnp")
+
+[node name="Hitbox" type="Area2D" parent="." unique_id=429069716]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=1151389405]
+position = Vector2(0, -4.25)
+shape = SubResource("RectangleShape2D_c47ug")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=648751402]
+texture_filter = 1
+position = Vector2(0, -5)
+sprite_frames = SubResource("SpriteFrames_jlss8")
+animation = &"down_standing"
+frame_progress = 0.45729104
+
+[node name="SelectionArea" type="Area2D" parent="." unique_id=1462505356]
+monitoring = false
+monitorable = false
+
+[node name="SelectionShape" type="CollisionPolygon2D" parent="SelectionArea" unique_id=1408260478]
+position = Vector2(0.026785776, -0.29428142)
+scale = Vector2(1.0267857, 1.0249496)
+polygon = PackedVector2Array(-5.869565, -15.878312, 5.8173914, -15.878312, 6, 5, -5.869565, 5.037351)

@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://guefrk276alt"]
+
+[ext_resource type="Script" uid="uid://bi17sa7cvhsnk" path="res://scenes/Projectile.cs" id="1_softn"]
+[ext_resource type="Texture2D" uid="uid://cd7j3is5qk5ii" path="res://art/Entities/Fireball/fireball_motion_1.png" id="2_6q2a6"]
+[ext_resource type="Texture2D" uid="uid://cgsv0edej1ruq" path="res://art/Entities/Fireball/explosion_4.png" id="3_byeak"]
+
+[node name="Projectile" type="Node2D" unique_id=1627154275]
+script = ExtResource("1_softn")
+TravelTexture = ExtResource("2_6q2a6")
+ImpactTexture = ExtResource("3_byeak")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1751818337]

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Gigantify" format=3 uid="uid://daaf0631o1r7x"]
+
+[ext_resource type="Script" uid="uid://kh72rfvpohmp" path="res://abilities/Gigantify.cs" id="1_yshfa"]
+
+[resource]
+script = ExtResource("1_yshfa")
+_abilityID = "Gigantify"
+_manaCost = 10
+_manaCostOverTime = 1
+_cooldown = 1.0
+metadata/_custom_type_script = "uid://kh72rfvpohmp"
